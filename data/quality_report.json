@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "name": "required_columns_present",
+      "passed": true,
+      "level": "ERROR",
+      "details": "all present"
+    },
+    {
+      "name": "numeric_and_datetime_dtypes",
+      "passed": true,
+      "level": "ERROR",
+      "details": "ok"
+    },
+    {
+      "name": "timestamps_valid",
+      "passed": true,
+      "level": "ERROR",
+      "details": "0 invalid (NaT) timestamps in Silver"
+    },
+    {
+      "name": "no_duplicate_timestamps",
+      "passed": true,
+      "level": "ERROR",
+      "details": "0 duplicate timestamps remain in Silver"
+    },
+    {
+      "name": "null_measurements",
+      "passed": true,
+      "level": "WARNING",
+      "details": "null counts: {'temperature_2m': 0, 'precipitation': 0, 'wind_speed_10m': 0}"
+    },
+    {
+      "name": "plausible_value_ranges",
+      "passed": false,
+      "level": "ERROR",
+      "details": "out-of-range values: {'temperature_2m': 1}"
+    },
+    {
+      "name": "expected_units",
+      "passed": true,
+      "level": "ERROR",
+      "details": "ok"
+    },
+    {
+      "name": "row_count_reconciliation",
+      "passed": true,
+      "level": "ERROR",
+      "details": "bronze=195 == silver=180 + dropped=15 -> True"
+    },
+    {
+      "name": "daily_completeness_24h",
+      "passed": false,
+      "level": "WARNING",
+      "details": "incomplete past days: 2020-01-01=1 (today 2026-06-06 in progress: 11/24)"
+    }
+  ],
+  "row_counts": {
+    "bronze_rows": 195,
+    "silver_rows": 180,
+    "gold_rows": 9,
+    "dropped_invalid_timestamps": 1,
+    "dropped_future_timestamps": 13,
+    "dropped_duplicate_timestamps": 1
+  }
+}
